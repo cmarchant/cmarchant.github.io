@@ -1,0 +1,9 @@
+# The site for Chris Marchant's apps: each app's home, privacy policy and support page.
+# The developer's name and the contact address are set here once, for every page.
+title: Chris Marchant's apps
+developer: Chris Marchant
+email: support@westfarm.co.uk
+permalink: pretty
+exclude:
+  - README.md
+  - _app-template
