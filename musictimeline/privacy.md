@@ -7,12 +7,13 @@ app_name: Music Timeline
 
 # Privacy policy
 
-<p class="updated">Music Timeline · last updated 6 December 2026</p>
+<p class="updated">Music Timeline · last updated 10 December 2026</p>
 
 ## In short
 
 Music Timeline collects no personal data. There is no account, no sign-in, no advertising, no
-analytics and no tracking. Nothing you do in the game is sent to us.
+analytics and no tracking. Nothing you do in the game is sent to us. The app asks Apple's App
+Store whether there's a newer version, as explained below.
 
 This policy covers the Music Timeline app for iPhone, iPad and Mac. It is published by
 {{ site.developer }}, who is responsible for the app.
@@ -50,6 +51,14 @@ app on your device; it can't be used to identify you in other apps.
 
 You can turn off local network access in Settings › Privacy & Security › Local Network. Party
 games won't work without it; everything else will.
+
+## Checking for updates
+
+When the app opens, and every 12 hours while it's open, it asks Apple's App Store for the latest
+version of Music Timeline. The request carries only the app's ID and your country's store,
+nothing about you, your music or your games. If there's a newer version, the app offers to open
+the App Store between games. Apple handles the request under
+[Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
 
 ## Kept on your device
 
