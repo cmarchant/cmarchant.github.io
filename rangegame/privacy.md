@@ -7,14 +7,15 @@ app_name: RangeGame
 
 # Privacy policy
 
-<p class="updated">RangeGame · last updated 7 December 2026</p>
+<p class="updated">RangeGame · last updated 10 December 2026</p>
 
 ## In short
 
 RangeGame has no account, no advertising, no analytics and no tracking, and nothing you do in the
-game is sent to us. The only time anything leaves the room is if the host chooses to add their
-own Claude key (for the banter) or ElevenLabs key (for speech): then the game details below go to
-those companies, under the host's own accounts. That's explained below.
+game is sent to us. The app asks Apple's App Store whether there's a newer version, and the only
+time game details leave the room is if the host chooses to add their own Claude key (for the
+banter) or ElevenLabs key (for speech): then the game details below go to those companies, under
+the host's own accounts. That's explained below.
 
 This policy covers RangeGame for iPhone, iPad and Mac. It is published by {{ site.developer }},
 who is responsible for the app.
@@ -70,6 +71,13 @@ voice, their search goes to ElevenLabs too, and the app asks ElevenLabs for the 
 balance. The requests go straight from the host's device to ElevenLabs under the host's own
 account, and ElevenLabs handles them under its own terms and
 [privacy policy](https://elevenlabs.io/privacy-policy). We never see them.
+
+## Checking for updates
+
+When the app opens, and every 12 hours while it's open, it asks Apple's App Store for the latest
+version of RangeGame. The request carries only the app's ID and your country's store, nothing
+about you or your games. If there's a newer version, the app offers to open the App Store between
+games. Apple handles the request under its own privacy policy.
 
 ## Kept on your device
 
