@@ -7,17 +7,19 @@ app_name: RangeGame
 
 # Privacy policy
 
-<p class="updated">RangeGame · last updated 10 December 2026</p>
+<p class="updated">RangeGame · last updated 13 December 2026</p>
 
 ## In short
 
 RangeGame has no account, no advertising, no analytics and no tracking, and nothing you do in the
-game is sent to us. The app asks Apple's App Store whether there's a newer version, and the only
+game is sent to us. The app asks Apple's App Store (or Google Play, on Android) whether there's a
+newer version, and the only
 time game details leave the room is if the host chooses to add their own Claude key (for the
 banter) or ElevenLabs key (for speech): then the game details below go to those companies, under
 the host's own accounts. That's explained below.
 
-This policy covers RangeGame for iPhone, iPad and Mac. It is published by {{ site.developer }},
+This policy covers RangeGame for iPhone, iPad and Mac, and RangeGame for Android phones and
+tablets. It is published by {{ site.developer }},
 who is responsible for the app.
 
 ## Playing together
@@ -30,6 +32,10 @@ QR code.
 Players can also play from anywhere through Apple's Game Center, with a room code. Game Center
 needs you to be signed in to it, and Apple handles that under its own privacy policy.
 
+On Android, players join over the Wi‑Fi network only (no Bluetooth or Game Center): from the list
+of games nearby, the game's QR code, or its address. The app asks for local network access to do
+that.
+
 While you play, the devices in the game share:
 
 - the name you choose, and your colour
@@ -39,12 +45,13 @@ While you play, the devices in the game share:
 
 This is seen only by the other people in the game.
 
-You can turn off local network and Bluetooth access in Settings › Privacy & Security. Games in
-the room won't work without them.
+You can turn off local network and Bluetooth access in Settings › Privacy & Security (on Android,
+local network access is in the app's permissions in Settings). Games in the room won't work
+without them.
 
 ## Banter and Claude
 
-The host can add their own Claude API key from Anthropic, so that an AI commentator writes a
+The host, on any device, can add their own Claude API key from Anthropic, so that an AI commentator writes a
 comment on every round and lines about the players. Without a key, nothing is sent to Anthropic.
 
 With a key, the host's device sends Anthropic:
@@ -79,6 +86,9 @@ version of RangeGame. The request carries only the app's ID and your country's s
 about you or your games. If there's a newer version, the app offers to open the App Store between
 games. Apple handles the request under its own privacy policy.
 
+On Android, the app asks Google Play in the same way, through the Play Store on your device, and
+offers to open Google Play between games. Google handles that under its own privacy policy.
+
 ## Kept on your device
 
 The app keeps a few things on your device so they're there next time:
@@ -86,11 +96,12 @@ The app keeps a few things on your device so they're there next time:
 - your name and settings, and which tips you've seen
 - your Solo high scores and Daily results
 - question lists you paste in, and which questions you've had recently
-- on the host, the Claude and ElevenLabs keys (in the Keychain, or a private file on some Macs),
-  spoken lines it can use again, and a log of what the banter and speech have cost
+- on the host, the Claude and ElevenLabs keys (in the Keychain, or a private file on some Macs;
+  on Android, encrypted with a key held in the Android Keystore), spoken lines it can use again,
+  and a log of what the banter and speech have cost
 
-None of this leaves your device, except in your device's own backups. Deleting the app deletes
-all of it. The keys are never sent to other players.
+None of this leaves your device, except in your iPhone, iPad or Mac's own backups (the Android
+app is left out of backups). Deleting the app deletes all of it. The keys are never sent to other players.
 
 ## Children
 
