@@ -6,4 +6,5 @@ email: support@westfarm.co.uk
 permalink: pretty
 exclude:
   - README.md
+  - STATUS.md
   - _app-template
