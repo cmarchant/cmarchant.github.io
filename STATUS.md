@@ -1,0 +1,35 @@
+# Status: App web pages (cmarchant.github.io)
+
+Where App web pages (cmarchant.github.io) stands, for whichever Claude account picks it up next, and for Chris's
+dashboard. Keep it short: a line per item, with links to the repository's own docs for
+detail. Keep the section headings as they are: the dashboard reads them. Home, privacy and support pages for Chris's apps, published by GitHub Pages.
+
+Seeded on 16 December 2026 from the repository's docs, commits and branches: check it.
+
+## In progress
+
+Account is the label of the Claude account doing it (Handbook, ACCOUNTS.md).
+
+| Branch | What | Account | Pull request | Started |
+|---|---|---|---|---|
+
+## Next
+
+In priority order. Chris reorders this.
+
+1. Add pages for each new app from `_app-template` when it heads for the App Store.
+
+## Waiting on Chris
+
+- Nothing recorded.
+
+## Recently done
+
+- 13 Dec 2026: RangeGame privacy covers the Android app.
+- 10 Dec 2026: Music Timeline and RangeGame privacy: the App Store update check.
+- 6 and 7 Dec 2026: pages for Music Timeline, RangeGame and Music Mike's Range Game; the template.
+
+## Gotchas
+
+- Public: anything pushed to `main` is live at https://cmarchant.github.io.
+- When an app starts sending something new to a service (Claude, ElevenLabs, an update check), its privacy page must say so.
