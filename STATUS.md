@@ -21,7 +21,7 @@ In priority order. Chris reorders this.
 
 ## Waiting on Chris
 
-- Nothing recorded.
+Nothing at the moment.
 
 ## Recently done
 
