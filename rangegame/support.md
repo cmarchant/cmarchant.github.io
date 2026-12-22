@@ -55,9 +55,19 @@ screen mirroring. It doesn't play itself.
 Yes. Solo is ten questions for a high score, or a streak that lasts until you miss. The Daily is
 five new questions every day, the same for everyone.
 
+## Is there an Android app?
+
+Yes, for Android phones and tablets, from Google Play. Android phones and iPhones play in the same game, on the same Wi‑Fi: join
+from the list of games or by scanning the host's QR code. An Android tablet can be the
+scoreboard. Joining, Solo and the Daily are free on Android; hosting a game there, from a phone or
+as a tablet scoreboard, is a one-off purchase (tap Unlock hosting on the start screen). One
+purchase covers every Android device on the same Google account. Bought it but it still says
+locked? Open the Play Store once, check you're signed in to the same account, then come back to
+RangeGame.
+
 ## What are the Claude and ElevenLabs keys?
 
-Both are optional, and the game plays just the same without them. With a Claude API key on the
+These are on iPhone, iPad and Mac only. Both are optional, and the game plays just the same without them. With a Claude API key on the
 host, an AI commentator comments on every round, from light banter to severe roasting. With an
 ElevenLabs API key, the questions are read out and the round is called aloud.
 
