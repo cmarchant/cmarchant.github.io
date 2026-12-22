@@ -46,6 +46,18 @@ Nothing is sent to me. The key is stored in the device's Keychain and never leav
 Anthropic. Removing the key stops all sharing. Anthropic handles this data under its
 [privacy policy](https://www.anthropic.com/legal/privacy).
 
+## Checking for updates
+
+On iPhone, iPad and Mac, the app asks Apple's App Store whether there's a newer version when you
+open it, and when you come back to it after 12 hours or more. The request carries only the app's
+ID, your country or region and the time, nothing about you or your games. If there's a newer
+version, the app offers to open the App Store, but never during a game. Apple handles the request
+under its [privacy policy](https://www.apple.com/legal/privacy/).
+
+On Android, the app asks Google Play in the same way, through the Play Store on your device, and
+offers to open Google Play. Google handles that under its
+[privacy policy](https://policies.google.com/privacy).
+
 ## Children
 
 The app doesn't knowingly collect personal information from anyone, including children.
