@@ -7,16 +7,17 @@ app_name: RangeGame
 
 # Privacy policy
 
-<p class="updated">RangeGame · last updated 13 December 2026</p>
+<p class="updated">RangeGame · last updated 22 December 2026</p>
 
 ## In short
 
 RangeGame has no account, no advertising, no analytics and no tracking, and nothing you do in the
 game is sent to us. The app asks Apple's App Store (or Google Play, on Android) whether there's a
-newer version, and the only
-time game details leave the room is if the host chooses to add their own Claude key (for the
-banter) or ElevenLabs key (for speech): then the game details below go to those companies, under
-the host's own accounts. That's explained below.
+newer version, and on Android it asks Google Play whether you've bought hosting. On iPhone, iPad
+and Mac, the only time game details leave the room is if the host chooses to add their own Claude
+key (for the banter) or ElevenLabs key (for speech): then the game details below go to those
+companies, under the host's own accounts. That's explained below. The Android app has no banter
+or speech, so it never sends anything to them.
 
 This policy covers RangeGame for iPhone, iPad and Mac, and RangeGame for Android phones and
 tablets. It is published by {{ site.developer }},
@@ -51,7 +52,10 @@ without them.
 
 ## Banter and Claude
 
-The host, on any device, can add their own Claude API key from Anthropic, so that an AI commentator writes a
+These are on iPhone, iPad and Mac only. The Android app has neither, and doesn't show banter
+written for a game hosted on an iPhone, iPad or Mac.
+
+The host can add their own Claude API key from Anthropic, so that an AI commentator writes a
 comment on every round and lines about the players. Without a key, nothing is sent to Anthropic.
 
 With a key, the host's device sends Anthropic:
@@ -69,7 +73,7 @@ see them.
 
 ## Speech and ElevenLabs
 
-The host can add their own ElevenLabs API key, so that the questions are read out, the round is
+On iPhone, iPad and Mac only, as the banter. The host can add their own ElevenLabs API key, so that the questions are read out, the round is
 called and the banter is spoken. Without a key, nothing is sent to ElevenLabs.
 
 With a key, the host's device sends ElevenLabs the words to be read out: the questions, the calls
@@ -89,6 +93,14 @@ games. Apple handles the request under its own privacy policy.
 On Android, the app asks Google Play in the same way, through the Play Store on your device, and
 offers to open Google Play between games. Google handles that under its own privacy policy.
 
+## Buying hosting on Android
+
+On Android, joining a game is free, and hosting one is a one-off purchase through Google Play.
+Google handles the payment under its own terms and privacy policy; we never see your payment
+details or who you are. The app asks Google Play on your device whether the purchase has been
+made, and remembers the answer on the device so you can host without the internet. Nothing about
+it is sent to us.
+
 ## Kept on your device
 
 The app keeps a few things on your device so they're there next time:
@@ -96,9 +108,10 @@ The app keeps a few things on your device so they're there next time:
 - your name and settings, and which tips you've seen
 - your Solo high scores and Daily results
 - question lists you paste in, and which questions you've had recently
-- on the host, the Claude and ElevenLabs keys (in the Keychain, or a private file on some Macs;
-  on Android, encrypted with a key held in the Android Keystore), spoken lines it can use again,
-  and a log of what the banter and speech have cost
+- on Android, whether you've bought hosting
+- on an iPhone, iPad or Mac host, the Claude and ElevenLabs keys (in the Keychain, or a private
+  file on some Macs), spoken lines it can use again, and a log of what the banter and speech have
+  cost
 
 None of this leaves your device, except in your iPhone, iPad or Mac's own backups (the Android
 app is left out of backups). Deleting the app deletes all of it. The keys are never sent to other players.
