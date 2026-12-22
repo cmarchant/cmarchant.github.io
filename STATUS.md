@@ -25,6 +25,7 @@ Nothing at the moment.
 
 ## Recently done
 
+- 22 Dec 2026: pages for Bob (Bleeding Obvious) in `bob/`, copied from its Notion page. Notion is still the live policy until the links in App Store Connect and Play Console are switched: change both until then.
 - 13 Dec 2026: RangeGame privacy covers the Android app.
 - 10 Dec 2026: Music Timeline and RangeGame privacy: the App Store update check.
 - 6 and 7 Dec 2026: pages for Music Timeline, RangeGame and Music Mike's Range Game; the template.
