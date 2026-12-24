@@ -12,6 +12,7 @@ Account is the label of the Claude account doing it (Handbook, ACCOUNTS.md).
 
 | Branch | What | Account | Pull request | Started |
 |---|---|---|---|---|
+| `claude/morse-pages` | Morse Inspector's home, privacy and support pages | C (claude4) | | 24 Dec 2026 |
 
 ## Next
 
@@ -21,7 +22,7 @@ In priority order. Chris reorders this.
 
 ## Waiting on Chris
 
-Nothing at the moment.
+- [ ] Set up support.morse@westfarm.co.uk, then merge `claude/morse-pages`: merging puts Morse Inspector's pages live.
 
 ## Recently done
 

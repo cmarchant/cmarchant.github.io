@@ -20,6 +20,6 @@
   <main>
     {{ content }}
   </main>
-  <footer>© {{ 'now' | date: '%Y' }} {{ site.developer }} · <a href="mailto:{{ site.email }}">{{ site.email }}</a></footer>
+  <footer>© {{ 'now' | date: '%Y' }} {{ site.developer }} · <a href="mailto:{{ page.email | default: site.email }}">{{ page.email | default: site.email }}</a></footer>
 </body>
 </html>
