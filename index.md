@@ -4,7 +4,7 @@ layout: default
 
 # {{ site.developer }}
 
-Apps for iPhone, iPad and Mac.
+Apps for iPhone, iPad, Mac and Android.
 
 <ul class="apps">
 {% assign apps = site.pages | where: "app_home", true | sort: "app_name" %}
