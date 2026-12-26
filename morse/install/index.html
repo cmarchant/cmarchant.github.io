@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b100e">
+<title>A present for Dad</title>
+<link rel="icon" href="icon.png">
+<link rel="preload" as="image" href="wrapped.webp">
+<style>
+:root { color-scheme: dark; --night: #0b100e; --gold: #ffc46b; --cream: #fbf1dd; --dim: #c0b9aa; --vh: 1vh; }
+@supports (height: 1svh) { :root { --vh: 1svh; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--night); }
+body { margin: 0; background: var(--night); color: var(--cream); font: 18px/1.5 Roboto, system-ui, sans-serif; overflow-x: hidden; }
+.stage { position: absolute; top: 0; left: 50%; width: min(100vw, calc(62 * var(--vh))); height: calc(100 * var(--vh)); transform: translateX(-50%); overflow: hidden; }
+.stage img.scene, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (min-aspect-ratio: 62/100) { .stage { -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); } }
+/* Only the inside of the box flashes, never the whole screen. */
+#bright.sending { -webkit-mask: radial-gradient(48% 11% at 50% 42%, #000 45%, transparent); mask: radial-gradient(48% 11% at 50% 42%, #000 45%, transparent); }
+#bright { transition: opacity .05s linear; }
+#bright.settle { transition: opacity 1.2s ease; }
+
+#gift { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#gift span { position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%); padding: 15px 32px; border-radius: 99px; white-space: nowrap;
+  font-size: 1.15rem; font-weight: 500; color: var(--cream); background: #1a120ab8; border: 1px solid #ffc46b80; box-shadow: 0 0 34px #ffb04a40; animation: breathe 3s ease-in-out infinite; transition: opacity .25s; }
+#gift:focus-visible { outline: none; } #gift:focus-visible span { outline: 3px solid #fff; outline-offset: 4px; }
+#gift.opening span { opacity: 0; }
+@keyframes breathe { 50% { box-shadow: 0 0 54px #ffb04a90; border-color: #ffc46bd0; } }
+
+#opened { position: relative; max-width: 480px; margin: 0 auto; }
+.first { position: relative; height: calc(100 * var(--vh)); min-height: 560px; padding: 0 24px; text-align: center; }
+.icon { position: absolute; left: 50%; top: 9%; width: 96px; height: 96px; margin-left: -48px; border-radius: 23px; box-shadow: 0 14px 44px #000a, 0 0 70px #ffb04a80; animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-7px); } }
+.arrive .icon { animation: rise 1.5s cubic-bezier(.2,.8,.2,1) both, float 5s 1.5s ease-in-out infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(calc(29 * var(--vh))) scale(.25); } 35% { opacity: 1; } }
+.message { position: absolute; left: 16px; right: 16px; top: calc(9% + 112px); margin: 0; font: 600 clamp(1.25rem, 6.5vw, 1.75rem)/1.25 "Noto Serif", Georgia, serif; color: #fff3da; text-shadow: 0 2px 14px #000c, 0 0 34px #ff9d2e; text-wrap: balance; }
+.actions { position: absolute; left: 24px; right: 24px; bottom: 5%; }
+.arrive .actions { animation: in 1s 1s ease-out both; }
+@keyframes in { from { opacity: 0; transform: translateY(16px); } }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; margin-bottom: 18px; }
+.controls button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #ffdf9f; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; transition: background .15s, transform .15s; }
+.controls svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.controls .fill { fill: currentColor; }
+.controls .round, .speed { background: #1a120ac7; box-shadow: inset 0 0 0 1px #ffc46b66, inset 0 1px #fff2, 0 6px 20px #0008; }
+.speed { display: flex; align-items: center; height: 48px; border-radius: 24px; }
+.speed button { width: 44px; }
+.speed output { width: 46px; text-align: center; line-height: 1; color: var(--cream); font-variant-numeric: tabular-nums; }
+.speed b { display: block; font-size: 1.15rem; } .speed small { display: block; margin-top: 3px; font-size: .7rem; color: var(--dim); }
+.controls button:active { transform: scale(.92); background: #ffc46b40; }
+.controls button:disabled { opacity: .35; cursor: default; }
+#words[aria-pressed=true] { background: var(--gold); color: #2a1700; } #words[aria-pressed=true] .slash { display: none; }
+.button { display: block; padding: 18px; border-radius: 18px; background: linear-gradient(#ffd48c, #f3a83c); color: #2a1700; font-size: 1.2rem; font-weight: 700; text-decoration: none; box-shadow: 0 8px 34px #ffa02f4d, inset 0 1px #fff6; }
+.button:focus-visible, .controls button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.warn { margin: 0 0 12px; padding: 12px 16px; border-radius: 14px; background: #3c1d14f0; font-size: .95rem; }
+.steps { padding: 16px 24px 56px; }
+h2 { font-size: 1.15rem; margin: 26px 0 6px; } #steps { scroll-margin-top: 12px; }
+ol { margin: 0; padding-left: 1.4em; } li { margin: 12px 0; padding-left: 4px; } li::marker { color: var(--gold); }
+.small { color: var(--dim); font-size: .9rem; } a { color: var(--gold); }
+@media (max-height: 660px) { .icon { width: 72px; height: 72px; margin-left: -36px; top: 7%; border-radius: 18px; } .message { top: calc(7% + 82px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <img class="scene" id="low" src="open-low.webp" alt="">
+  <img class="scene" id="bright" src="open-bright.webp" alt="">
+  <img class="scene" id="closed" src="wrapped.webp" alt="" hidden>
+  <video id="film" src="unwrap.mp4" muted playsinline preload="auto" hidden></video>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <button id="gift" type="button" aria-label="A present for Dad. Tap to unwrap" hidden><span>Tap to unwrap</span></button>
+</div>
+<main id="opened">
+  <section class="first">
+    <img class="icon" src="icon.png" alt="Morse Inspector">
+    <p class="message" id="message">Merry Christmas Dad -<br>this is for you...</p>
+    <div class="actions">
+      <div class="controls" id="controls" hidden>
+        <div class="speed" role="group" aria-label="Morse speed">
+          <button id="slower" type="button" aria-label="Slower" title="Slower"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+          <output id="wpm" aria-label="18 words a minute"><b>18</b><small>wpm</small></output>
+          <button id="faster" type="button" aria-label="Faster" title="Faster"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+        </div>
+        <button class="round" id="back" type="button" aria-label="Back a word" title="Back a word"><svg viewBox="0 0 24 24"><path class="fill" d="M11.2 7.2v9.6L4.4 12zM19.2 7.2v9.6L12.4 12z"/></svg></button>
+        <button class="round" id="again" type="button" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24"><path d="M5.2 9.2A7.4 7.4 0 1 1 4.6 12.6M4.8 4.6v4.8h4.8"/></svg></button>
+        <button class="round" id="words" type="button" aria-label="Show the words" aria-pressed="false" title="Show the words"><svg viewBox="0 0 24 24"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.9"/><path class="slash" d="M4.4 4.4l15.2 15.2"/></svg></button>
+      </div>
+      <p class="warn" id="other" hidden></p>
+      <a class="button" id="get" href="Morse-Inspector-1.2.1.apk" download>Get your present</a>
+    </div>
+  </section>
+  <section class="steps">
+    <h2 id="steps">Putting it on your phone</h2>
+    <ol>
+      <li>Tap <b>Open</b> when the download finishes. If your phone warns about the file, choose to download it anyway.</li>
+      <li>If it says it can’t install from this source, tap <b>Settings</b>, turn on <b>Allow from this source</b>, and go back.</li>
+      <li>Tap <b>Install</b>, then <b>Open</b>.</li>
+      <li>Tap <b>Try a demo</b>. You don’t need a radio for that.</li>
+    </ol>
+    <h2>If a Samsung phone blocks it</h2>
+    <p class="small">In Settings, open Security and privacy, then Auto Blocker, and turn it off. Install the app, then turn Auto Blocker back on.</p>
+    <p class="small">Version 1.2.1, 3 MB, for Android 10 or later. <a href="../privacy/">Privacy policy</a></p>
+  </section>
+</main>
+<script>
+// Without this script the page simply shows the opened present and the download.
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MORSE = {A:'.-',C:'-.-.',D:'-..',E:'.',F:'..-.',H:'....',I:'..',M:'--',O:'---',R:'.-.',S:'...',T:'-',U:'..-',Y:'-.--','=':'-...-'};
+const words = 'MERRY CHRISTMAS DAD = THIS IS FOR YOU'.split(' '); // = is the Morse break, for the dash
+const TONE = 620, SLOWEST = 6, FASTEST = 36;
+let audio, run = 0, burst = 0, wpm = 18, settle;
+
+// Standard timing: 1 unit inside a letter, 3 between letters, 7 between words.
+function timeline(from = 0) {
+  const marks = [], UNIT = 1200 / wpm; let t = 500; // the usual PARIS measure of words a minute
+  words.forEach((w, word) => {
+    if (word < from) return;
+    for (const c of w) {
+      for (const m of MORSE[c]) { const len = (m === '-' ? 3 : 1) * UNIT; marks.push({ at: t, len, word }); t += len + UNIT; }
+      t += 2 * UNIT;
+    }
+    t += 4 * UNIT;
+  });
+  return marks;
+}
+
+// The message is sound, and the light inside the box keeps time with it.
+let word = 0, heard = 0; // the word being sent, and how many of its dots and dashes have gone
+function play(from = 0) {
+  clearTimeout(settle);
+  const me = ++run, marks = timeline(from), end = marks[marks.length - 1], light = $('bright');
+  word = from; heard = 0;
+  sound(marks);
+  if (!calm) { light.classList.remove('settle'); light.classList.add('sending'); light.style.opacity = 0; }
+  const start = performance.now();
+  (function frame() {
+    if (me !== run) return;
+    const now = performance.now() - start, sent = marks.filter(m => now >= m.at);
+    if (sent.length) { word = sent[sent.length - 1].word; heard = sent.filter(m => m.word === word).length; }
+    if (now > end.at + end.len + 400) { light.classList.remove('sending'); light.classList.add('settle'); light.style.opacity = 1; return; }
+    if (!calm) light.style.opacity = marks.some(m => now >= m.at && now < m.at + m.len) ? 1 : 0;
+    requestAnimationFrame(frame);
+  })();
+}
+// Back to the start of the word being sent, or the one before if this one has barely begun.
+function back() { play(heard > 2 ? word : Math.max(0, word - 1)); }
+
+function wake() { // must happen inside the tap, or the phone keeps the sound off
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
+}
+let tone;
+function sound(marks) {
+  try {
+    wake(); if (tone) tone.disconnect();
+    const o = audio.createOscillator(), g = tone = audio.createGain(), t0 = audio.currentTime;
+    o.frequency.value = TONE; g.gain.setValueAtTime(0, t0);
+    for (const m of marks) {
+      const a = t0 + m.at / 1000, b = a + m.len / 1000;
+      g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(.3, a + .006);
+      g.gain.setValueAtTime(.3, b - .006); g.gain.linearRampToValueAtTime(0, b);
+    }
+    o.connect(g).connect(audio.destination); o.start();
+    const last = marks[marks.length - 1]; o.stop(t0 + (last.at + last.len) / 1000 + .1);
+  } catch (e) { /* the light still sends it without sound */ }
+}
+
+function showWords(on) { $('message').hidden = !on; $('words').setAttribute('aria-pressed', on); }
+function remember() { try { sessionStorage.opened = '1'; } catch (e) {} }
+function seen() { try { return sessionStorage.opened; } catch (e) {} }
+
+function speed(by) {
+  wpm = Math.min(FASTEST, Math.max(SLOWEST, wpm + by)); $('wpm').firstChild.textContent = wpm; $('wpm').setAttribute('aria-label', wpm + ' words a minute');
+  $('slower').disabled = wpm === SLOWEST; $('faster').disabled = wpm === FASTEST;
+  run++; if (tone) tone.disconnect(); wake(); // stop, then start again once he has finished choosing
+  clearTimeout(settle); settle = setTimeout(() => play(word), 500); // carry on from the same word
+}
+$('slower').onclick = () => speed(-3); $('faster').onclick = () => speed(3);
+$('controls').hidden = false; showWords(false);
+if (!seen()) { $('opened').hidden = true; $('closed').hidden = $('gift').hidden = false; } // otherwise he is back from Settings: stay opened
+
+$('gift').onclick = () => {
+  if ($('gift').classList.contains('opening')) return;
+  $('gift').classList.add('opening'); remember(); wake();
+  const film = $('film'); let done = false, risen = false;
+  const rise = () => { if (risen) return; risen = true; burst = performance.now(); $('opened').hidden = false; $('opened').classList.add('arrive'); scrollTo(0, 0); };
+  const finish = () => { if (done) return; done = true; rise(); $('closed').hidden = film.hidden = $('gift').hidden = true; settle = setTimeout(play, calm ? 0 : 900); };
+  if (calm) return finish();
+  film.hidden = false; film.onplaying = () => { $('closed').hidden = true; }; film.onended = finish; film.onerror = finish;
+  film.ontimeupdate = () => { if (film.currentTime > 1.15) rise(); };
+  const p = film.play(); if (p) p.catch(finish);
+  setTimeout(finish, 6000); // a slow connection still gets the present
+};
+$('again').onclick = () => play();
+$('back').onclick = back;
+$('words').onclick = () => showWords($('message').hidden);
+$('get').onclick = () => setTimeout(() => $('steps').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }), 400);
+
+const ua = navigator.userAgent;
+if (!/Android/i.test(ua)) {
+  $('other').textContent = /iPhone|iPad/.test(ua) ? 'This one only works on Android, so it won’t install on an iPhone or iPad.' : 'Open this page on an Android phone to install the app.';
+  $('other').hidden = false;
+}
+
+// Soft snow while it is wrapped; gold sparks once the lid is off.
+const cv = $('dust'), cx = cv.getContext('2d'); let W, H;
+const snow = Array.from({ length: 38 }, () => ({ x: Math.random(), y: Math.random(), r: .8 + Math.random() ** 3 * 4.5, v: 12 + Math.random() * 22, p: Math.random() * 6 }));
+const sparks = Array.from({ length: 64 }, () => ({ x: Math.random() - .5, d: Math.random() * 5, life: 2.4 + Math.random() * 3, r: .7 + Math.random() ** 2 * 2, s: Math.random() - .5, h: .3 + Math.random() * .7, p: Math.random() * 6 }));
+function dot(tint, r) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), k = g.createRadialGradient(32, 32, 0, 32, 32, 32); tint.forEach((t, i) => k.addColorStop(i / (tint.length - 1), t)); g.fillStyle = k; g.fillRect(0, 0, 64, 64); return c; }
+const flake = dot(['#fffaf0ff', '#fff4e0aa', '#fff0d800']), spark = dot(['#fffbe8ff', '#ffcf6bcc', '#ff9d2e33', '#ff8a0000']);
+function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener('resize', size); size();
+if (!calm) requestAnimationFrame(function tick(ms) {
+  requestAnimationFrame(tick); if (scrollY > H) return;
+  const t = ms / 1000, open = $('closed').hidden; cx.clearRect(0, 0, W, H);
+  for (const f of snow) {
+    cx.globalAlpha = (open ? .16 : .5) / (1 + f.r * .35); const y = (f.y * H + t * f.v) % (H + 30) - 15, x = f.x * W + Math.sin(t * .6 + f.p) * 14, q = f.r * 2;
+    cx.drawImage(flake, x - q, y - q, q * 2, q * 2);
+  }
+  if (!$('opened').hidden) for (const s of sparks) {
+    const a = (t - burst / 1000 + s.life * .2 - s.d * .5); if (a < 0) continue; const k = (a % s.life) / s.life;
+    cx.globalAlpha = Math.sin(k * Math.PI) * (.55 + .45 * Math.sin(t * 9 + s.p)); const y = H * (.43 - k ** .8 * .4 * s.h), x = W * (.5 + s.x * .5 + s.s * k * .5) + Math.sin(t + s.p) * 6, q = s.r * 3;
+    cx.drawImage(spark, x - q, y - q, q * 2, q * 2);
+  }
+});
+</script>
+</body>
+</html>
