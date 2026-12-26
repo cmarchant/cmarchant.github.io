@@ -25,8 +25,13 @@ body { margin: 0; background: var(--night); color: var(--cream); font: 18px/1.5 
 #bright.settle { transition: opacity 1.2s ease; }
 
 #gift { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#gift span { position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%); padding: 15px 32px; border-radius: 99px; white-space: nowrap;
-  font-size: 1.15rem; font-weight: 500; color: var(--cream); background: #1a120ab8; border: 1px solid #ffc46b80; box-shadow: 0 0 34px #ffb04a40; animation: breathe 3s ease-in-out infinite; transition: opacity .25s; }
+.pill { position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%); padding: 15px 32px; border-radius: 99px; white-space: nowrap;
+  font: 500 1.15rem/1.5 Roboto, system-ui, sans-serif; color: var(--cream); background: #1a120ab8; border: 1px solid #ffc46b80; box-shadow: 0 0 34px #ffb04a40; animation: breathe 3s ease-in-out infinite; transition: opacity .25s; }
+#volume { display: flex; align-items: center; gap: 10px; padding: 15px 26px 15px 22px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#volume svg { width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } #volume .fill { fill: var(--gold); }
+#volume:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+#gift.ready span { animation: appear .5s ease-out both, breathe 3s .5s ease-in-out infinite; }
+@keyframes appear { from { opacity: 0; } }
 #gift:focus-visible { outline: none; } #gift:focus-visible span { outline: 3px solid #fff; outline-offset: 4px; }
 #gift.opening span { opacity: 0; }
 @keyframes breathe { 50% { box-shadow: 0 0 54px #ffb04a90; border-color: #ffc46bd0; } }
@@ -71,7 +76,8 @@ ol { margin: 0; padding-left: 1.4em; } li { margin: 12px 0; padding-left: 4px; }
   <img class="scene" id="closed" src="wrapped.webp" alt="" hidden>
   <video id="film" src="unwrap.mp4" muted playsinline preload="auto" hidden></video>
   <canvas id="dust" aria-hidden="true"></canvas>
-  <button id="gift" type="button" aria-label="A present for Dad. Tap to unwrap" hidden><span>Tap to unwrap</span></button>
+  <button class="pill" id="volume" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M3.5 9.2v5.6h3.7l4.8 4V5.2l-4.8 4z"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.4a7.9 7.9 0 0 1 0 11.2"/></svg>Unmute / turn volume up</button>
+  <button id="gift" type="button" aria-label="A present for Dad. Tap to unwrap" hidden><span class="pill">Tap to unwrap</span></button>
 </div>
 <main id="opened">
   <section class="first">
@@ -180,10 +186,13 @@ function speed(by) {
 }
 $('slower').onclick = () => speed(-3); $('faster').onclick = () => speed(3);
 $('controls').hidden = false; showWords(false);
-if (!seen()) { $('opened').hidden = true; $('closed').hidden = $('gift').hidden = false; } // otherwise he is back from Settings: stay opened
+if (!seen()) { $('opened').hidden = true; $('closed').hidden = $('volume').hidden = false; } // otherwise he is back from Settings: stay opened
 
+// Volume first, then the present. A quick double tap must not unwrap it by accident.
+let readyAt = 0;
+$('volume').onclick = () => { wake(); $('volume').hidden = true; $('gift').hidden = false; $('gift').classList.add('ready'); readyAt = performance.now(); };
 $('gift').onclick = () => {
-  if ($('gift').classList.contains('opening')) return;
+  if (performance.now() - readyAt < 600 || $('gift').classList.contains('opening')) return;
   $('gift').classList.add('opening'); remember(); wake();
   const film = $('film'); let done = false, risen = false;
   const rise = () => { if (risen) return; risen = true; burst = performance.now(); $('opened').hidden = false; $('opened').classList.add('arrive'); scrollTo(0, 0); };
