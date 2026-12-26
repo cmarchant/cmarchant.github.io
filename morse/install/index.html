@@ -59,6 +59,13 @@ body { margin: 0; background: var(--night); color: var(--cream); font: 18px/1.5 
 .controls button:disabled { opacity: .35; cursor: default; }
 #words[aria-pressed=true] { background: var(--gold); color: #2a1700; } #words[aria-pressed=true] .slash { display: none; }
 .button { display: block; padding: 18px; border-radius: 18px; background: linear-gradient(#ffd48c, #f3a83c); color: #2a1700; font-size: 1.2rem; font-weight: 700; text-decoration: none; box-shadow: 0 8px 34px #ffa02f4d, inset 0 1px #fff6; }
+.button { position: relative; overflow: hidden; }
+/* The way to the app appears once the message has been sent. */
+.waiting #get, .waiting #other { visibility: hidden; } .waiting .steps { display: none; }
+.reveal #get { animation: unveil 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.reveal #get::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, #fffc 50%, transparent 65%); transform: translateX(-100%); animation: sheen 1.5s 1s ease-in-out both; }
+@keyframes unveil { from { opacity: 0; transform: translateY(26px) scale(.94); box-shadow: 0 0 0 #ffa02f00; } 60% { box-shadow: 0 0 80px #ffb04ab0; } }
+@keyframes sheen { to { transform: translateX(100%); } }
 .button:focus-visible, .controls button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .warn { margin: 0 0 12px; padding: 12px 16px; border-radius: 14px; background: #3c1d14f0; font-size: .95rem; }
 .steps { padding: 16px 24px 56px; }
@@ -148,11 +155,13 @@ function play(from = 0) {
     if (me !== run) return;
     const now = performance.now() - start, sent = marks.filter(m => now >= m.at);
     if (sent.length) { word = sent[sent.length - 1].word; heard = sent.filter(m => m.word === word).length; }
-    if (now > end.at + end.len + 400) { light.classList.remove('sending'); light.classList.add('settle'); light.style.opacity = 1; return; }
+    if (now > end.at + end.len + 400) { light.classList.remove('sending'); light.classList.add('settle'); light.style.opacity = 1; offer(); return; }
     if (!calm) light.style.opacity = marks.some(m => now >= m.at && now < m.at + m.len) ? 1 : 0;
     requestAnimationFrame(frame);
   })();
 }
+// Shown the first time the message ends, and it stays from then on.
+function offer() { const c = document.body.classList; if (c.contains('waiting')) { c.remove('waiting'); c.add('reveal'); } }
 // Back to the start of the word being sent, or the one before if this one has barely begun.
 function back() { play(heard > 2 ? word : Math.max(0, word - 1)); }
 
@@ -187,7 +196,7 @@ function speed(by) {
 }
 $('slower').onclick = () => speed(-3); $('faster').onclick = () => speed(3);
 $('controls').hidden = false; showWords(false);
-if (!seen()) { $('opened').hidden = true; $('closed').hidden = $('volume').hidden = false; } // otherwise he is back from Settings: stay opened
+if (!seen()) { document.body.classList.add('waiting'); $('opened').hidden = true; $('closed').hidden = $('volume').hidden = false; } // otherwise he is back from Settings: stay opened
 
 // Volume first, then the present. A quick double tap must not unwrap it by accident.
 let readyAt = 0;
