@@ -130,7 +130,7 @@ function timeline(from = 0) {
       for (const m of MORSE[c]) { const len = (m === '-' ? 3 : 1) * UNIT; marks.push({ at: t, len, word }); t += len + UNIT; }
       t += 2 * UNIT;
     }
-    t += 4 * UNIT;
+    t += (w === '<' ? 12 : 4) * UNIT; // a longer breath after KA: about a second at 18 wpm
   });
   return marks;
 }
