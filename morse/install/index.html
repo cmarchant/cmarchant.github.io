@@ -27,11 +27,11 @@ body { margin: 0; background: var(--night); color: var(--cream); font: 18px/1.5 
 #gift { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pill { position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%); padding: 15px 32px; border-radius: 99px; white-space: nowrap;
   font: 500 1.15rem/1.5 Roboto, system-ui, sans-serif; color: var(--cream); background: #1a120ab8; border: 1px solid #ffc46b80; box-shadow: 0 0 34px #ffb04a40; animation: breathe 3s ease-in-out infinite; transition: opacity .25s; }
-#volume { display: flex; align-items: center; gap: 10px; padding: 15px 26px 15px 22px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#volume { top: 11%; bottom: auto; display: flex; align-items: center; gap: 10px; padding: 15px 26px 15px 22px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #volume svg { width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } #volume .fill { fill: var(--gold); }
 #volume:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 #gift.ready span { animation: appear .5s ease-out both, breathe 3s .5s ease-in-out infinite; }
-@keyframes appear { from { opacity: 0; } }
+@keyframes appear { from { opacity: 0; translate: 0 -28px; } }
 #gift:focus-visible { outline: none; } #gift:focus-visible span { outline: 3px solid #fff; outline-offset: 4px; }
 #gift.opening span { opacity: 0; }
 @keyframes breathe { 50% { box-shadow: 0 0 54px #ffb04a90; border-color: #ffc46bd0; } }
