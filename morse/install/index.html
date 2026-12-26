@@ -115,8 +115,9 @@ ol { margin: 0; padding-left: 1.4em; } li { margin: 12px 0; padding-left: 4px; }
 // Without this script the page simply shows the opened present and the download.
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MORSE = {A:'.-',C:'-.-.',D:'-..',E:'.',F:'..-.',H:'....',I:'..',M:'--',O:'---',R:'.-.',S:'...',T:'-',U:'..-',Y:'-.--','=':'-...-'};
-const words = 'MERRY CHRISTMAS DAD = THIS IS FOR YOU'.split(' '); // = is the Morse break, for the dash
+const MORSE = {A:'.-',C:'-.-.',D:'-..',E:'.',F:'..-.',H:'....',I:'..',M:'--',O:'---',R:'.-.',S:'...',T:'-',U:'..-',Y:'-.--','=':'-...-','<':'-.-.-','+':'.-.-.'};
+// < is KA, the starting signal; = is the break, for the dash; + is AR, end of message. Each is sent as one symbol.
+const words = '< MERRY CHRISTMAS DAD = THIS IS FOR YOU +'.split(' ');
 const TONE = 620, SLOWEST = 6, FASTEST = 36;
 let audio, run = 0, burst = 0, wpm = 18, settle;
 
